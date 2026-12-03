@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tờ trình – Hộp thư góp ý BOHO FACTORY</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE: tờ trình hành chính, trang trọng, ngắn gọn để Lãnh đạo duyệt nhanh.
+   IDEA: văn bản trình ký in trên giấy A4.
+   PICTURE: bảng tóm tắt phương án và luồng tiếp nhận 4 bước.
+   COLOUR and TYPE: đen trên trắng, một điểm nhấn đỏ; Inter Tight + Inter.
+   LAYOUT: một cột như tờ giấy, bảng gọn, ô ký duyệt cuối trang. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#111417,#eef1f3);--line:light-dark(#c9d0d6,#39414a);--soft:light-dark(#f2f4f6,#1f2327);--mut:light-dark(#4a535b,#a9b3bb);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--soft);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.paper{max-width:860px;margin:clamp(0px,3vw,40px) auto;background:var(--bg);padding:clamp(22px,5vw,64px);border:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;text-align:center;margin-bottom:28px}
+.head b{display:block}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(24px,3.4vw,34px);text-align:center;margin:8px 0 4px}
+.sub{text-align:center;color:var(--mut);margin:0 0 28px}
+h2{font-size:19px;margin:28px 0 8px}
+p,li{max-width:72ch}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border:1px solid var(--line)}
+th{background:var(--soft)}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.flow div{border:1px solid var(--line);border-top:3px solid var(--ink);padding:10px;font-size:14px}
+.flow div:last-child{border-top-color:var(--red)}
+.flow b{display:block;font-size:15px}
+.ask{border-left:3px solid var(--red);background:var(--soft);padding:12px 16px}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:16px;text-align:center;margin-top:40px;font-size:15px}
+.sign div{min-height:130px}
+.sign i{display:block;color:var(--mut);font-size:13px}
+.box{display:inline-block;width:14px;height:14px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:6px}
+@media(max-width:600px){.head,.sign{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+<div class="paper">
+<div class="head"><div><b>BOHO FACTORY</b>Bộ phận IT nhà máy</div><div><b>Số: ……/TTr-IT</b>Ngày …… tháng …… năm 20……</div></div>
+
+<h1>TỜ TRÌNH</h1>
+<p class="sub">V/v: Phê duyệt phương án sơ bộ thiết lập hệ thống tiếp nhận góp ý BOHO FACTORY</p>
+
+<p><b>Kính gửi:</b> Ban Lãnh đạo Công ty</p>
+
+<h2>1. Sự cần thiết</h2>
+<p>Hiện chưa có kênh tập trung để tiếp nhận phản hồi từ Ban Chỉ huy công trình, khách hàng nội bộ và khách hàng đầu cuối. Thông tin về chất lượng, lỗi sản phẩm, đề xuất cải tiến và sản phẩm đối thủ đang rời rạc, khó tổng hợp. Cần một kênh đơn giản, cho phép góp ý ẩn danh, lưu trữ tập trung và bảo mật.</p>
+
+<h2>2. Phương án đề xuất</h2>
+<p>Tận dụng hạ tầng sẵn có của nhà máy, <b>không phát sinh chi phí</b>, triển khai trong khoảng <b>3 tuần</b>.</p>
+<table class="stack">
+<thead><tr><th>Hạng mục</th><th>Giải pháp</th><th>Chi phí</th></tr></thead>
+<tbody>
+<tr><td>Email tiếp nhận</td><td>homthu-bohofactory@boho.vn (trên hệ thống email hiện có)</td><td class="n">0 đ</td></tr>
+<tr><td>Biểu mẫu góp ý</td><td>Trang web gopy.boho.vn, mở bằng mã QR hoặc đường dẫn, không cần đăng nhập</td><td class="n">0 đ</td></tr>
+<tr><td>Máy chủ, lưu trữ</td><td>Máy chủ và ổ lưu trữ sẵn có tại nhà máy; sao lưu hằng ngày</td><td class="n">0 đ</td></tr>
+<tr><td>Phần mềm</td><td>Zammad – phần mềm quản lý góp ý mã nguồn mở, miễn phí</td><td class="n">0 đ</td></tr>
+<tr><td>Truy cập từ bên ngoài</td><td>Cloudflare Tunnel gói miễn phí, có HTTPS, không cần mở cổng tường lửa</td><td class="n">0 đ</td></tr>
+<tr><td><b>Tổng</b></td><td></td><td class="n">0 đ</td></tr>
+</tbody></table>
+
+<h2>3. Cách thức hoạt động</h2>
+<div class="flow">
+<div><b>Gửi góp ý</b>Quét QR, mở link hoặc gửi email; ẩn danh mặc định; kèm ảnh, video</div>
+<div><b>Lưu tập trung</b>Tự động vào hệ thống trên máy chủ nhà máy, nội dung gốc không sửa/xoá được</div>
+<div><b>Thông báo</b>Người nhận góp ý được báo ngay khi có góp ý mới</div>
+<div><b>Tổng hợp</b>Tra cứu, thống kê theo thời gian, dự án, nhóm sản phẩm; xuất Excel</div>
+</div>
+<p>Phạm vi góp ý: chất lượng sản phẩm/dịch vụ; thi công, lắp đặt; lỗi khi sử dụng; thiết kế, vật liệu, phụ kiện; đề xuất cải tiến; thông tin sản phẩm đối thủ; ý kiến khác.</p>
+
+<h2>4. Bảo mật</h2>
+<ul>
+<li>Không bắt buộc khai thông tin cá nhân; không lưu địa chỉ IP người gửi.</li>
+<li>Danh tính (nếu người gửi tự cung cấp) chỉ người được Lãnh đạo chỉ định mới xem được, mọi lần xem đều ghi nhật ký.</li>
+<li>Nội dung góp ý được giữ nguyên trạng; mọi thao tác xử lý đều được lưu vết.</li>
+<li>Dữ liệu lưu tại nhà máy, không qua bên thứ ba.</li>
+</ul>
+
+<h2>5. Nhân sự và tiến độ</h2>
+<table class="stack">
+<thead><tr><th>Vai trò</th><th>Người phụ trách</th><th>Nhiệm vụ</th></tr></thead>
+<tbody>
+<tr><td>Vận hành hệ thống</td><td>Anh Vương – IT nhà máy</td><td>Cài đặt, cấu hình, sao lưu, phân quyền, bảo trì</td></tr>
+<tr><td>Tiếp nhận góp ý</td><td>Chị Trúc – Hệ thống</td><td>Nhận, phân loại, chuyển bộ phận liên quan, báo cáo định kỳ</td></tr>
+</tbody></table>
+<table class="stack">
+<thead><tr><th>Thời gian</th><th>Công việc</th></tr></thead>
+<tbody>
+<tr><td>Tuần 1</td><td>Tạo email, tên miền gopy.boho.vn; chốt danh mục góp ý; cài đặt hệ thống</td></tr>
+<tr><td>Tuần 2</td><td>Hoàn thiện biểu mẫu, mã QR, phân quyền, thông báo, sao lưu; chạy thử với 2–3 công trình</td></tr>
+<tr><td>Tuần 3</td><td>Hiệu chỉnh, hướng dẫn sử dụng, vận hành chính thức</td></tr>
+</tbody></table>
+<p>Quy trình phân loại và xử lý góp ý chi tiết sẽ trình ở giai đoạn sau, khi hệ thống đã vận hành.</p>
+
+<h2>6. Đề nghị</h2>
+<div class="ask">
+<p style="margin:0 0 6px">Kính đề nghị Ban Lãnh đạo:</p>
+<ol style="margin:0">
+<li>Phê duyệt phương án sơ bộ nêu trên.</li>
+<li>Giao anh Vương (IT nhà máy) triển khai, chị Trúc (Hệ thống) tiếp nhận góp ý.</li>
+<li>Chỉ định người được quyền xem thông tin danh tính người gửi.</li>
+</ol>
+</div>
+
+<p style="margin-top:20px"><b>Ý kiến Ban Lãnh đạo:</b><br><span class="box"></span>Đồng ý &nbsp;&nbsp; <span class="box"></span>Không đồng ý &nbsp;&nbsp; <span class="box"></span>Điều chỉnh: …………………………………</p>
+
+<div class="sign">
+<div><b>BAN LÃNH ĐẠO DUYỆT</b><i>(Ký, ghi rõ họ tên)</i></div>
+<div><b>NGƯỜI LẬP</b><i>(Ký, ghi rõ họ tên)</i></div>
+</div>
+</div>
+</body></html>
