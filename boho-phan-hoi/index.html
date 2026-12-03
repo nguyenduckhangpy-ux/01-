@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BOHO – Hệ thống tiếp nhận phản hồi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE: đề xuất kỹ thuật của IT, kết luận trước, bình tĩnh, đủ chi tiết để duyệt.
+   IDEA: bảng điều khiển phòng kỹ thuật – một sơ đồ luồng dữ liệu làm trung tâm.
+   PICTURE: sơ đồ SVG từ người gửi → kênh → cổng → hệ thống → lưu trữ / thông báo.
+   COLOUR and TYPE: panel thép #d5dbe0, đen, trắng, đỏ cảnh báo #e8251a; Inter Tight + Inter.
+   LAYOUT: tiêu đề + kết luận, sơ đồ lớn, rồi 6 mục đầu ra theo yêu cầu, bảng chi tiết. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16191c);--ink:light-dark(#111417,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--soft:light-dark(#eef1f3,#1c2024);--line:light-dark(#b7c0c7,#39414a);--mut:light-dark(#4a535b,#a9b3bb);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,48px)}h2{font-size:clamp(22px,2.6vw,30px);margin-top:.2em}h3{font-size:18px;margin-top:1.4em}
+p,li{max-width:72ch}
+.lead{font-size:18px;color:var(--mut)}
+header.band{background:var(--panel);padding-bottom:24px}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:2px;margin-top:24px;background:var(--line)}
+.verdict div{background:var(--bg);padding:16px}
+.verdict b{display:block;font-family:"Inter Tight";font-size:clamp(22px,2.6vw,30px);white-space:nowrap}
+.verdict span{font-size:14px;color:var(--mut)}
+nav.scroll{display:flex;gap:4px;white-space:nowrap;border-bottom:1px solid var(--line);padding:0 max(5vw,16px);background:var(--bg)}
+nav.scroll a{color:var(--ink);text-decoration:none;padding:12px 10px;font-size:14px;font-weight:500}
+nav.scroll a:hover,nav.scroll a:focus-visible{color:var(--red);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+.fig{position:relative;min-height:420px;background:var(--soft);border:1px solid var(--line)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:14px;color:var(--mut);margin-top:8px}
+section{border-top:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600}
+td.n{text-align:right;white-space:nowrap}
+.rec{background:light-dark(#fff3f2,#2a1716)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--red);padding:1px 8px;border-radius:3px;white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:32px}
+.form{border:1px solid var(--line);padding:20px;max-width:460px;background:var(--bg)}
+.form label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+.form .f{border:1px solid var(--line);background:var(--soft);padding:10px;font-size:15px;color:var(--mut)}
+.form .btn{margin-top:16px;background:var(--ink);color:var(--bg);text-align:center;padding:12px;font-weight:600}
+.note{border-left:3px solid var(--red);padding:8px 14px;background:var(--soft)}
+.gantt .row{display:grid;grid-template-columns:minmax(0,15em) 1fr;gap:12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.gantt .track{position:relative;height:22px;background:var(--soft)}
+.gantt .bar{position:absolute;top:3px;bottom:3px;background:var(--ink)}
+.gantt .bar.r{background:var(--red)}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);font-size:13px;color:var(--mut);margin-left:calc(15em + 12px)}
+footer{font-size:14px;color:var(--mut)}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.gantt .row{grid-template-columns:1fr}.weeks{margin-left:0}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="in">
+<h1>Đề xuất: Cổng tiếp nhận phản hồi tập trung BOHO – web form + email dùng chung, ẩn danh mặc định</h1>
+<p class="lead">IT đề xuất triển khai một hệ thống ticket mã nguồn mở (Zammad) trên máy chủ riêng, nhận phản hồi đồng thời qua biểu mẫu web (truy cập bằng mã QR/đường dẫn, không cần đăng nhập) và qua email chuyên dụng. Mọi phản hồi vào một kho dữ liệu duy nhất, được phân quyền, lưu vết và thống kê được.</p>
+<div class="verdict">
+<div><b>~7 tuần</b><span>từ khi duyệt đến vận hành chính thức</span></div>
+<div><b>~30–45 tr đ/năm</b><span>chi phí hạ tầng ước tính, không phí bản quyền phần mềm</span></div>
+<div><b>0 bước đăng nhập</b><span>với người gửi; ẩn danh là mặc định</span></div>
+<div><b>3 kênh → 1 kho</b><span>QR / link form / email</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Mục lục">
+<a href="#kenh">1. Kênh tiếp nhận</a><a href="#hatang">2. Hạ tầng</a><a href="#giaodien">3. Giao diện</a><a href="#baomat">4. Bảo mật</a><a href="#thongke">5. Thống kê</a><a href="#tiendo">6. Tiến độ &amp; nguồn lực</a><a href="#phuongan">So sánh phương án</a>
+</nav>
+
+<div class="band"><div class="in">
+<div class="fig" id="fig"><svg id="dg" role="img" aria-label="Sơ đồ luồng dữ liệu hệ thống tiếp nhận phản hồi"></svg></div>
+<p class="cap">Sơ đồ hạ tầng: ba nhóm người gửi đi qua ba kênh, vào cùng một hệ thống phía sau cổng bảo mật; dữ liệu lưu tập trung và sao lưu ngoài, người được phân quyền nhận thông báo tức thời.</p>
+</div></div>
+
+<section class="band" id="kenh"><div class="in">
+<h2>1. Email và kênh tiếp nhận: một hộp thư chung, một biểu mẫu, một mã QR</h2>
+<ul>
+<li><b>Email chuyên dụng</b>: tạo hộp thư dùng chung (ví dụ <code>gopy@&lt;tên-miền-BOHO&gt;</code>) trên hệ thống email hiện có của Công ty (Microsoft 365 hoặc Google Workspace). Với Microsoft 365, hộp thư dùng chung không tốn giấy phép. Bật nhận thư từ bên ngoài; cấu hình SPF/DKIM/DMARC và lọc thư rác.</li>
+<li><b>Tự động chuyển vào hệ thống</b>: Zammad đọc hộp thư qua IMAP mỗi phút, mỗi email thành một phiếu phản hồi, tệp đính kèm (ảnh, video, tài liệu) được giữ nguyên. Người dùng không cần biết có hệ thống phía sau.</li>
+<li><b>Biểu mẫu web</b>: địa chỉ ngắn, ví dụ <code>gopy.&lt;tên-miền-BOHO&gt;</code>, mở được trên điện thoại và máy tính, cho phép tải lên tối đa 10 tệp, 100 MB mỗi tệp (đủ cho video quay bằng điện thoại ~1–2 phút).</li>
+<li><b>Mã QR</b>: in trên tem sản phẩm, phiếu bàn giao, biển công trường, hồ sơ nghiệm thu. QR có tham số nguồn (ví dụ <code>?nguon=congtrinh&amp;duan=XYZ</code>) để tự điền sẵn dự án, giảm thao tác cho BCH.</li>
+<li><b>Thông báo tức thời</b>: khi có phản hồi mới, hệ thống gửi email đến nhóm quản trị; tuỳ chọn thêm thông báo qua Microsoft Teams/Zalo OA qua webhook. Thông báo chỉ chứa mã phiếu và phân loại, không chứa danh tính người gửi.</li>
+</ul>
+</div></section>
+
+<section class="band" id="hatang"><div class="in">
+<h2>2. Hạ tầng và lưu trữ: một máy chủ ảo tại Việt Nam, sao lưu ngoài mỗi ngày</h2>
+<table class="stack">
+<thead><tr><th>Thành phần</th><th>Đề xuất</th><th>Ghi chú</th></tr></thead>
+<tbody>
+<tr><td>Máy chủ ứng dụng</td><td>Cloud VPS tại trung tâm dữ liệu ở Việt Nam, 4 vCPU / 8 GB RAM / 200 GB SSD, Ubuntu LTS, chạy Docker</td><td>Hoặc đặt trên máy chủ nội bộ nếu Công ty có sẵn và có IP tĩnh</td></tr>
+<tr><td>Phần mềm lõi</td><td>Zammad (mã nguồn mở): phiếu, email, web form, phân quyền, lịch sử, báo cáo</td><td>Không phí bản quyền; có thể mua gói hỗ trợ sau</td></tr>
+<tr><td>Cơ sở dữ liệu</td><td>PostgreSQL (nội dung, phân loại, nhật ký) + Elasticsearch (tìm kiếm toàn văn tiếng Việt)</td><td>Mã hoá ổ đĩa</td></tr>
+<tr><td>Lưu tệp đính kèm</td><td>Ổ lưu trữ riêng trên máy chủ; mở rộng sang lưu trữ đối tượng (S3) khi vượt ~500 GB</td><td>Dự kiến video chiếm phần lớn dung lượng</td></tr>
+<tr><td>Cổng bảo mật</td><td>Reverse proxy (Nginx) + chứng chỉ HTTPS tự động + tường lửa ứng dụng/chống spam (Cloudflare gói miễn phí, Turnstile thay CAPTCHA)</td><td>Chỉ mở cổng 443</td></tr>
+<tr><td>Sao lưu</td><td>Sao lưu hằng ngày, giữ 30 bản ngày + 12 bản tháng, lưu ở vị trí khác nhà cung cấp chính; thử khôi phục mỗi quý</td><td>Mục tiêu: mất tối đa 24 giờ dữ liệu, khôi phục trong 4 giờ</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="giaodien"><div class="in">
+<h2>3. Giao diện gửi phản hồi: một cột, dưới 1 phút, không đăng nhập</h2>
+<div class="two">
+<div>
+<p>Biểu mẫu chỉ có hai trường bắt buộc: <b>loại phản hồi</b> và <b>nội dung</b>. Mọi thứ khác là tuỳ chọn. Sau khi gửi, người gửi nhận <b>mã tra cứu</b> (ví dụ BH-24817) để theo dõi tình trạng hoặc bổ sung thông tin mà vẫn ẩn danh.</p>
+<h3>Danh mục “Loại phản hồi” (theo mục 4 của yêu cầu)</h3>
+<ul>
+<li>Chất lượng sản phẩm / dịch vụ</li>
+<li>Thi công, lắp đặt tại công trình</li>
+<li>Lỗi, khiếm khuyết khi sử dụng</li>
+<li>Đánh giá thiết kế, cấu tạo, vật liệu, phụ kiện, tính năng</li>
+<li>Đề xuất cải tiến sản phẩm / quy trình / chất lượng</li>
+<li>Thông tin sản phẩm đối thủ cạnh tranh (chỉ hiện với khách hàng nội bộ)</li>
+<li>Ý kiến khác</li>
+</ul>
+<p>Danh mục <b>dự án</b> và <b>nhóm sản phẩm</b> là danh sách chọn, do quản trị cập nhật, để thống kê chính xác.</p>
+</div>
+<div class="form" aria-label="Mô phỏng biểu mẫu">
+<strong>Góp ý cho BOHO</strong>
+<label>Bạn là *</label><div class="f">BCH công trình · Nhân sự BOHO · Khách hàng</div>
+<label>Loại phản hồi *</label><div class="f">Lỗi, khiếm khuyết khi sử dụng</div>
+<label>Dự án / công trình</label><div class="f">Chọn hoặc để trống</div>
+<label>Nhóm sản phẩm</label><div class="f">Chọn hoặc để trống</div>
+<label>Nội dung *</label><div class="f" style="height:72px">Mô tả vấn đề…</div>
+<label>Ảnh, video, tài liệu</label><div class="f">Chụp / chọn tệp (tối đa 10)</div>
+<label>Thông tin liên hệ</label><div class="f">☑ Gửi ẩn danh (mặc định)</div>
+<div class="btn">Gửi phản hồi</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="baomat"><div class="in">
+<h2>4. Bảo mật và bảo vệ danh tính: danh tính tách riêng, nội dung không sửa được</h2>
+<h3>Bảo vệ danh tính người gửi</h3>
+<ul>
+<li>Ẩn danh là mặc định; hệ thống <b>không lưu địa chỉ IP</b> và không dùng cookie theo dõi trên biểu mẫu (cấu hình ẩn IP ở proxy và nhật ký).</li>
+<li>Thông tin liên hệ (nếu người gửi tự nguyện cung cấp) lưu ở trường riêng, <b>chỉ vai trò “Quản trị danh tính”</b> nhìn thấy; người xử lý chỉ thấy “Người gửi #mã”.</li>
+<li>Với email: hệ thống tự thay địa chỉ người gửi bằng bí danh khi hiển thị cho người xử lý; địa chỉ gốc chỉ quản trị danh tính xem được. Lưu ý trong hướng dẫn: email không thể ẩn danh hoàn toàn – ai cần ẩn danh nên dùng biểu mẫu.</li>
+<li>Mỗi lần xem thông tin nhận diện đều được ghi nhật ký (ai, lúc nào, lý do).</li>
+</ul>
+<h3>Phân quyền</h3>
+<table class="stack">
+<thead><tr><th>Vai trò</th><th>Xem nội dung</th><th>Xem danh tính</th><th>Phân loại / ghi chú</th><th>Cấu hình, xuất dữ liệu</th></tr></thead>
+<tbody>
+<tr><td>Quản trị hệ thống (IT)</td><td>Không mặc định</td><td>Không</td><td>Không</td><td>Có (cấu hình)</td></tr>
+<tr><td>Quản trị danh tính (1–2 người do Lãnh đạo chỉ định)</td><td>Có</td><td>Có, có ghi vết</td><td>Có</td><td>Có</td></tr>
+<tr><td>Người tiếp nhận / phân loại</td><td>Có</td><td>Không</td><td>Có</td><td>Không</td></tr>
+<tr><td>Phòng ban xử lý (QA, R&amp;D, Thi công…)</td><td>Chỉ phiếu được giao</td><td>Không</td><td>Ghi chú nội bộ</td><td>Không</td></tr>
+<tr><td>Lãnh đạo</td><td>Báo cáo tổng hợp, mở phiếu chi tiết</td><td>Theo phê duyệt</td><td>Không</td><td>Xuất báo cáo</td></tr>
+</tbody></table>
+<h3>Tính nguyên trạng và lưu vết</h3>
+<ul>
+<li>Nội dung và tệp gốc của phản hồi được khoá chỉ đọc; mọi trao đổi sau đó là ghi chú bổ sung, không ghi đè. Lưu mã băm SHA-256 của nội dung gốc để chứng minh không bị chỉnh sửa.</li>
+<li>Không ai được xoá phiếu; chỉ đóng/lưu trữ. Việc xoá (nếu có yêu cầu pháp lý) cần hai người duyệt và được ghi nhật ký.</li>
+<li>Lịch sử xử lý đầy đủ: ai đã xem, phân loại, chuyển, đổi trạng thái, lúc nào.</li>
+<li>Nhân sự nội bộ đăng nhập bằng tài khoản công ty (SSO Microsoft/Google) + xác thực hai lớp.</li>
+</ul>
+<p class="note">Tuân thủ quy định bảo vệ dữ liệu cá nhân của Việt Nam (Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ 01/01/2026): biểu mẫu có thông báo ngắn về mục đích xử lý dữ liệu, dữ liệu lưu tại Việt Nam, thời hạn lưu trữ do Công ty quy định. Đề nghị bộ phận pháp chế rà soát câu chữ trước khi phát hành.</p>
+</div></section>
+
+<section class="band" id="thongke"><div class="in">
+<h2>5. Tổng hợp, thống kê và trích xuất</h2>
+<ul>
+<li><b>Tìm kiếm</b> toàn văn (có hỗ trợ tiếng Việt có dấu/không dấu) theo nội dung, mã phiếu, dự án, nhóm sản phẩm, loại phản hồi, khoảng thời gian, trạng thái.</li>
+<li><b>Bảng thống kê</b> có sẵn: số phản hồi theo tuần/tháng, theo dự án, nhóm sản phẩm, loại phản hồi, nhóm người gửi; thời gian xử lý trung bình; số phiếu tồn.</li>
+<li><b>Trích xuất</b> Excel/CSV theo bộ lọc (đã ẩn danh tính), và báo cáo định kỳ tự gửi email cho Lãnh đạo mỗi tuần/tháng.</li>
+<li><b>Mở rộng</b>: API cho phép kết nối Power BI / Looker Studio khi cần phân tích sâu hơn.</li>
+</ul>
+</div></section>
+
+<section class="band" id="tiendo"><div class="in">
+<h2>6. Tiến độ và nguồn lực: 7 tuần, 2 người IT bán thời gian</h2>
+<div class="gantt" id="gantt"></div>
+<h3>Nguồn lực</h3>
+<table class="stack">
+<thead><tr><th>Hạng mục</th><th>Nội dung</th><th>Ước tính</th></tr></thead>
+<tbody>
+<tr><td>Nhân sự IT</td><td>1 trưởng dự án IT (~30% thời gian), 1 kỹ thuật viên hệ thống (~60% thời gian trong 7 tuần)</td><td class="n">Nội bộ</td></tr>
+<tr><td>Bộ phận đề xuất</td><td>1 đầu mối nghiệp vụ: chốt danh mục, nội dung biểu mẫu, thử nghiệm</td><td class="n">Nội bộ</td></tr>
+<tr><td>Cloud VPS 4 vCPU / 8 GB</td><td>Máy chủ chính</td><td class="n">1,5–2,5 tr đ/tháng</td></tr>
+<tr><td>Lưu trữ sao lưu ngoài</td><td>~500 GB</td><td class="n">0,2–0,5 tr đ/tháng</td></tr>
+<tr><td>Tên miền, HTTPS, email dùng chung</td><td>Dùng tên miền và hệ thống email hiện có</td><td class="n">0 đ</td></tr>
+<tr><td>In tem / biển QR</td><td>Theo số lượng công trình, sản phẩm</td><td class="n">Theo thực tế</td></tr>
+<tr><td>Dự phòng</td><td>Gói hỗ trợ Zammad hoặc thuê ngoài cài đặt nếu IT thiếu người</td><td class="n">Tuỳ chọn</td></tr>
+</tbody></table>
+<p class="cap">Đơn giá là ước tính theo mặt bằng giá cloud trong nước, cần báo giá thực tế từ nhà cung cấp.</p>
+</div></section>
+
+<section class="band" id="phuongan"><div class="in">
+<h2>So sánh phương án: vì sao không chọn Google Forms / Microsoft Forms</h2>
+<table class="stack">
+<thead><tr><th>Tiêu chí</th><th>A. Forms + Sheets + email</th><th>B. Zammad tự vận hành <span class="tag">Đề xuất</span></th><th>C. CRM/Helpdesk thương mại</th></tr></thead>
+<tbody>
+<tr><td>Chi phí</td><td>Gần 0 đ</td><td class="rec">~30–45 tr đ/năm</td><td>Từ vài trăm triệu đ/năm theo số người dùng</td></tr>
+<tr><td>Gửi ẩn danh kèm tệp</td><td>Không: tải tệp lên bắt buộc đăng nhập tài khoản</td><td class="rec">Có</td><td>Có</td></tr>
+<tr><td>Phân quyền, ẩn danh tính</td><td>Yếu, cả bảng tính dùng chung</td><td class="rec">Theo vai trò, theo trường</td><td>Mạnh</td></tr>
+<tr><td>Nguyên trạng, lưu vết</td><td>Dòng trong Sheets có thể bị sửa/xoá</td><td class="rec">Khoá nội dung gốc, nhật ký đầy đủ</td><td>Có</td></tr>
+<tr><td>Gộp email và form</td><td>Hai nơi riêng</td><td class="rec">Một kho</td><td>Một kho</td></tr>
+<tr><td>Thời gian triển khai</td><td>1 tuần</td><td class="rec">7 tuần</td><td>3–6 tháng</td></tr>
+<tr><td>Dữ liệu lưu tại</td><td>Nước ngoài</td><td class="rec">Việt Nam, Công ty kiểm soát</td><td>Thường ở nước ngoài</td></tr>
+</tbody></table>
+<p>Nếu cần chạy thử ngay trong lúc chờ duyệt, có thể mở phương án A với email dùng chung trước (tuần 1), rồi chuyển hộp thư đó vào hệ thống B khi sẵn sàng – không mất dữ liệu, không đổi địa chỉ.</p>
+<h3>Việc cần quyết định để bắt đầu</h3>
+<ol>
+<li>Duyệt phương án B và ngân sách hạ tầng.</li>
+<li>Chọn địa chỉ email và tên miền phụ cho biểu mẫu.</li>
+<li>Chỉ định 1–2 người giữ vai trò Quản trị danh tính.</li>
+<li>Bộ phận đề xuất chốt danh mục dự án, nhóm sản phẩm, loại phản hồi.</li>
+</ol>
+</div></section>
+
+<footer class="band"><div class="in">Tài liệu đề xuất của IT – phiên bản thảo luận. Bố trí nhân sự tiếp nhận, phân loại và quy trình xử lý sẽ xây dựng ở giai đoạn tiếp theo, như yêu cầu.</div></footer>
+
+<script>{
+const tasks=[["Khảo sát, chốt danh mục & biểu mẫu",0,1,0],["Dựng máy chủ, bảo mật, sao lưu",1,2,0],["Cài Zammad, email IMAP, phân quyền",2,4,0],["Biểu mẫu web, QR, thông báo",3,5,0],["Báo cáo, thống kê, xuất dữ liệu",4,5,0],["Chạy thử với 2–3 công trình",5,6,1],["Hiệu chỉnh, hướng dẫn, vận hành chính thức",6,7,1]];
+const g=document.getElementById('gantt');
+g.innerHTML='<div class="weeks">'+[1,2,3,4,5,6,7,""].map(w=>'<span>'+(w?'T'+w:'')+'</span>').join('')+'</div>'+tasks.map(t=>'<div class="row"><span>'+t[0]+'</span><div class="track"><div class="bar'+(t[3]?' r':'')+'" style="left:'+(t[1]/8*100)+'%;width:'+((t[2]-t[1])/8*100)+'%"></div></div></div>').join('');
+const s=document.getElementById('dg');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight,sm=W<640;
+const cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink'),bg=cs.getPropertyValue('--bg'),ln=cs.getPropertyValue('--line'),red='#e8251a';
+const cols=sm?[0.02,0.36,0.70]:[0.02,0.22,0.42,0.64,0.84];
+const bw=sm?W*0.28:W*0.145,bh=sm?34:44,fs=sm?11:13;
+const box=(x,y,t,hi)=>'<rect x="'+x+'" y="'+(y-bh/2)+'" width="'+bw+'" height="'+bh+'" fill="'+(hi?ink:bg)+'" stroke="'+(hi?ink:ln)+'" stroke-width="1.5"/>'+'<text x="'+(x+bw/2)+'" y="'+(y+fs/3)+'" text-anchor="middle" font-size="'+fs+'" font-weight="600" fill="'+(hi?bg:ink)+'">'+t+'</text>';
+const ar=(x1,y1,x2,y2,c)=>'<path d="M'+x1+' '+y1+' C'+(x1+x2)/2+' '+y1+' '+(x1+x2)/2+' '+y2+' '+x2+' '+y2+'" fill="none" stroke="'+(c||ink)+'" stroke-width="1.5" marker-end="url(#a)"/>';
+let o='<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="'+ink+'"/></marker></defs>';
+const send=["BCH công trình","KH nội bộ","KH đầu cuối"],ch=["Mã QR","Link biểu mẫu","Email gopy@"];
+if(!sm){const X=cols.map(c=>c*W),ys=[H*.22,H*.5,H*.78];
+send.forEach((t,i)=>o+=box(X[0],ys[i],t));ch.forEach((t,i)=>o+=box(X[1],ys[i],t));
+send.forEach((_,i)=>ys.forEach((y,j)=>{if(j!==2||i!==2||true)o+='<path d="M'+(X[0]+bw)+' '+ys[i]+' L'+X[1]+' '+y+'" stroke="'+ln+'" stroke-width="1"/>'}));
+o+=box(X[2],H*.5,"HTTPS · WAF · chống spam");ys.forEach(y=>o+=ar(X[1]+bw,y,X[2],H*.5));
+o+=box(X[3],H*.5,"Zammad – kho phản hồi",1);o+=ar(X[2]+bw,H*.5,X[3],H*.5);
+const rs=[["PostgreSQL + tìm kiếm",H*.2],["Tệp ảnh / video",H*.4],["Sao lưu ngoài hằng ngày",H*.6],["Thông báo người phân quyền",H*.8]];
+rs.forEach((r,i)=>{o+=box(X[4],r[1],r[0]);o+=ar(X[3]+bw,H*.5,X[4],r[1],i===3?red:ink)});
+o+='<text x="'+(X[3]+bw/2)+'" y="'+(H*.5+bh/2+20)+'" text-anchor="middle" font-size="12" fill="'+ink+'">Phân quyền · lưu vết · báo cáo</text>';
+[["Người gửi",X[0]],["Kênh",X[1]],["Cổng bảo mật",X[2]],["Hệ thống",X[3]],["Lưu trữ & thông báo",X[4]]].forEach(l=>o+='<text x="'+(l[1]+bw/2)+'" y="24" text-anchor="middle" font-size="12" fill="'+ink+'" opacity=".7">'+l[0]+'</text>');
+}else{const rows=[[send,0],[ch,1]];const y0=26,st=(H-40)/7;let y=y0;
+const cx=W/2-bw/2;const ys=[0,1,2,3,4,5,6].map(i=>y0+st*i+st/2);
+const list=["Người gửi: BCH · nội bộ · KH","QR · Link form · Email","HTTPS · WAF · chống spam","Zammad – kho phản hồi","CSDL + tệp đính kèm","Sao lưu ngoài","Thông báo người phân quyền"];
+const bw2=W*0.84,x=W*0.08;list.forEach((t,i)=>{o+='<rect x="'+x+'" y="'+(ys[i]-15)+'" width="'+bw2+'" height="30" fill="'+(i===3?ink:bg)+'" stroke="'+(i===3?ink:ln)+'"/><text x="'+(W/2)+'" y="'+(ys[i]+4)+'" text-anchor="middle" font-size="12" font-weight="600" fill="'+(i===3?bg:ink)+'">'+t+'</text>';if(i)o+='<line x1="'+W/2+'" y1="'+(ys[i-1]+15)+'" x2="'+W/2+'" y2="'+(ys[i]-15)+'" stroke="'+(i===6?red:ink)+'" stroke-width="1.5" marker-end="url(#a)"/>'});}
+s.innerHTML=o};
+const ro=new ResizeObserver(draw);ro.observe(s);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}</script>
+</body></html>
