@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hộp thư góp ý BOHO FACTORY – Phương án &amp; Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+/* VOICE: trình Lãnh đạo – ngắn, trực quan, bấm thử được ngay.
+   IDEA: bảng điều khiển nhà máy: một phương án + hệ thống chạy thật trong trình duyệt.
+   PICTURE: điện thoại gửi góp ý cạnh màn hình tiếp nhận; hai bên nối với nhau khi bấm Gửi.
+   COLOUR and TYPE: thép #d5dbe0, đen, trắng, đỏ #e8251a; Inter Tight + Inter.
+   LAYOUT: thanh tab trên cùng (Phương án / Gửi góp ý / Tiếp nhận / Thống kê), mỗi tab một màn hình. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--ink:light-dark(#111417,#eef1f3);--panel:light-dark(#d5dbe0,#22272c);--soft:light-dark(#eef1f3,#1d2125);--line:light-dark(#b7c0c7,#39414a);--mut:light-dark(#4a535b,#a9b3bb);--red:#e8251a;--ok:light-dark(#1d6b3a,#6fcf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(26px,3.6vw,40px)}h2{font-size:clamp(20px,2.4vw,26px)}h3{font-size:17px}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}.in{max-width:1240px;margin:0 auto}
+header{background:var(--panel)}
+.lead{color:var(--mut);font-size:17px;max-width:75ch;margin:0}
+.tabs{display:flex;gap:2px;overflow-x:auto;background:var(--panel);padding:0 max(5vw,16px);border-bottom:2px solid var(--ink)}
+.tabs a{flex:none;padding:12px 16px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+.tabs a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(min-width:900px){.tabs{position:sticky;top:0;z-index:5}}
+.view{display:none}.view.on{display:block}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:2px;background:var(--line);margin:18px 0}
+.kpi div{background:var(--bg);padding:14px 16px}.kpi b{display:block;font-family:"Inter Tight";font-size:clamp(22px,2.6vw,30px);white-space:nowrap}.kpi span{font-size:14px;color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}th{background:var(--soft)}
+td.n{text-align:right;white-space:nowrap;font-weight:600}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.flow div{border:1px solid var(--line);border-top:4px solid var(--ink);padding:10px;font-size:14px;background:var(--bg)}
+.flow div.r{border-top-color:var(--red)}.flow b{display:block;font-size:15px}
+.cta{display:inline-block;margin-top:14px;background:var(--red);color:#fff;padding:12px 18px;font-weight:600;text-decoration:none}
+/* phone */
+.stage{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px;align-items:start}
+.phone{border:10px solid var(--ink);border-radius:34px;background:var(--bg);padding:18px 16px;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.phone .bar{font-family:"Inter Tight";font-weight:700;font-size:19px;border-bottom:3px solid var(--red);padding-bottom:6px;margin-bottom:6px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:4px}
+textarea{min-height:96px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;border-radius:20px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chk{display:flex;gap:8px;align-items:center;font-weight:500}.chk input{width:20px;height:20px}
+.btn{display:inline-block;border:0;background:var(--ink);color:var(--bg);font:inherit;font-weight:600;padding:12px 16px;min-height:44px;cursor:pointer;border-radius:4px}
+.btn.w{width:100%;margin-top:16px}.btn.r{background:var(--red);color:#fff}.btn.g{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.done{text-align:center;padding:24px 4px}.done .code{font-family:"Inter Tight";font-size:34px;letter-spacing:.02em;margin:6px 0}
+.side p{max-width:60ch}
+.steps li{margin-bottom:8px}
+/* inbox */
+.tool{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:14px}
+.tool>div{flex:1 1 160px}
+.role{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+.inbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+.list{border:1px solid var(--line);max-height:620px;overflow:auto}
+.item{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:inherit;cursor:pointer}
+.item[aria-selected=true]{background:var(--soft);box-shadow:inset 4px 0 0 var(--red)}
+.item small{color:var(--mut);display:block;font-size:13px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.pill.new{background:var(--red);color:#fff;border-color:var(--red)}
+.detail{border:1px solid var(--line);padding:18px}
+.orig{background:var(--soft);padding:12px;border-left:3px solid var(--ink);white-space:pre-wrap}
+.lock{font-size:13px;color:var(--mut);margin-top:6px;overflow-wrap:anywhere}
+.mask{background:var(--ink);color:var(--ink);border-radius:3px;padding:0 6px;user-select:none}
+.log{font-size:14px;color:var(--mut);padding-left:18px}
+.att{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.att span{font-size:13px;border:1px solid var(--line);padding:2px 8px}
+.empty{padding:28px;text-align:center;color:var(--mut)}
+/* stats */
+.bars .row{display:grid;grid-template-columns:minmax(0,13em) 1fr 3em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bars .t{height:18px;background:var(--soft)}.bars .t i{display:block;height:100%;background:var(--ink)}.bars .row:first-child .t i{background:var(--red)}
+.bars .row b{text-align:right}
+.note{font-size:13px;color:var(--mut)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:4px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(max-width:820px){.stage,.inbox{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600}.bars .row{grid-template-columns:minmax(0,8em) 1fr 2.5em}.phone{border-width:6px;border-radius:22px}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head><body>
+
+<header class="band"><div class="in">
+<h1>Hộp thư góp ý BOHO FACTORY – phương án 0 đồng, vận hành sau 3 tuần</h1>
+<p class="lead">Trình Ban Lãnh đạo duyệt. Bấm các tab bên dưới để xem phương án và <b>dùng thử hệ thống</b>: gửi một góp ý như người dùng, rồi xem nó hiện ra ở màn hình tiếp nhận và thống kê.</p>
+</div></header>
+<nav class="tabs" aria-label="Các màn hình">
+<a href="#phuong-an">1. Phương án</a><a href="#gui-gop-y">2. Demo: Gửi góp ý</a><a href="#tiep-nhan">3. Demo: Tiếp nhận</a><a href="#thong-ke">4. Demo: Thống kê</a>
+</nav>
+
+<main>
+<section class="view band" id="v-phuong-an"><div class="in">
+<div class="kpi">
+<div><b>0 đ</b><span>dùng máy chủ, tên miền, email sẵn có</span></div>
+<div><b>3 tuần</b><span>từ khi duyệt đến vận hành</span></div>
+<div><b>Ẩn danh</b><span>không cần đăng nhập, không lưu IP</span></div>
+<div><b>3 kênh → 1 kho</b><span>QR · link · email</span></div>
+</div>
+<h2>Luồng tiếp nhận</h2>
+<div class="flow">
+<div><b>Người gửi</b>BCH công trình, nhân sự nội bộ, khách hàng</div>
+<div><b>Kênh</b>Mã QR, gopy.boho.vn, homthu-bohofactory@boho.vn</div>
+<div><b>Cổng bảo mật</b>Cloudflare Tunnel miễn phí, HTTPS</div>
+<div><b>Máy chủ nhà máy</b>Zammad (mã nguồn mở) lưu tập trung, sao lưu hằng ngày</div>
+<div class="r"><b>Tiếp nhận</b>Chị Trúc nhận thông báo, phân loại, báo cáo</div>
+</div>
+<div class="grid2" style="margin-top:28px">
+<div>
+<h2>Hạng mục và chi phí</h2>
+<table class="stack"><thead><tr><th>Hạng mục</th><th>Giải pháp</th><th>Chi phí</th></tr></thead><tbody>
+<tr><td>Email</td><td>homthu-bohofactory@boho.vn</td><td class="n">0 đ</td></tr>
+<tr><td>Biểu mẫu web</td><td>gopy.boho.vn – tên miền phụ của boho.vn</td><td class="n">0 đ</td></tr>
+<tr><td>Máy chủ, lưu trữ</td><td>Hạ tầng sẵn có tại nhà máy</td><td class="n">0 đ</td></tr>
+<tr><td>Phần mềm</td><td>Zammad mã nguồn mở</td><td class="n">0 đ</td></tr>
+<tr><td>Truy cập ngoài</td><td>Cloudflare Tunnel gói miễn phí</td><td class="n">0 đ</td></tr>
+</tbody></table>
+<h2 style="margin-top:24px">Tiến độ</h2>
+<table class="stack"><thead><tr><th>Thời gian</th><th>Công việc</th></tr></thead><tbody>
+<tr><td>Tuần 1</td><td>Tạo email, tên miền; chốt danh mục; cài hệ thống</td></tr>
+<tr><td>Tuần 2</td><td>Biểu mẫu, QR, phân quyền, sao lưu; chạy thử 2–3 công trình</td></tr>
+<tr><td>Tuần 3</td><td>Hiệu chỉnh, hướng dẫn, vận hành chính thức</td></tr>
+</tbody></table>
+</div>
+<div>
+<h2>Phân công và bảo mật</h2>
+<table class="stack"><thead><tr><th>Vai trò</th><th>Phụ trách</th><th>Quyền</th></tr></thead><tbody>
+<tr><td>Vận hành hệ thống</td><td>Anh Vương – IT nhà máy</td><td>Cấu hình, sao lưu; không đọc nội dung góp ý</td></tr>
+<tr><td>Tiếp nhận góp ý</td><td>Chị Trúc – Hệ thống</td><td>Đọc, phân loại, chuyển xử lý; không thấy danh tính, không sửa/xoá nội dung gốc</td></tr>
+<tr><td>Xem danh tính</td><td>Người do BLĐ chỉ định</td><td>Chỉ khi người gửi tự cung cấp; mỗi lần xem đều ghi nhật ký</td></tr>
+</tbody></table>
+<h3 style="margin-top:20px">Đề nghị Ban Lãnh đạo</h3>
+<ol class="steps">
+<li>Phê duyệt phương án.</li>
+<li>Giao anh Vương triển khai, chị Trúc tiếp nhận góp ý.</li>
+<li>Chỉ định người được xem danh tính người gửi.</li>
+</ol>
+<a class="cta" href="#gui-gop-y">Dùng thử hệ thống →</a>
+</div>
+</div>
+</div></section>
+
+<section class="view band" id="v-gui-gop-y"><div class="in">
+<div class="stage">
+<div class="phone">
+<div id="formWrap">
+<div class="bar">Góp ý cho BOHO FACTORY</div>
+<div class="note">gopy.boho.vn · không cần đăng nhập</div>
+<form id="f" novalidate>
+<label>Bạn là *</label>
+<div class="chips" id="who"></div>
+<label for="cat">Loại góp ý *</label>
+<select id="cat"></select>
+<label for="prj">Dự án / công trình</label>
+<select id="prj"></select>
+<label for="grp">Nhóm sản phẩm</label>
+<select id="grp"></select>
+<label for="msg">Nội dung *</label>
+<textarea id="msg" placeholder="Mô tả vấn đề hoặc đề xuất của bạn…"></textarea>
+<label for="file">Ảnh, video, tài liệu</label>
+<input id="file" type="file" multiple>
+<label class="chk"><input type="checkbox" id="anon" checked> Gửi ẩn danh</label>
+<div id="contactBox" hidden><label for="contact">Tên / số điện thoại / email</label><input id="contact" autocomplete="off"><div class="note">Chỉ người được Lãnh đạo chỉ định mới xem được.</div></div>
+<div id="err" class="note" style="color:var(--red)"></div>
+<button class="btn w r" type="submit">Gửi góp ý</button>
+</form>
+</div>
+<div id="doneWrap" class="done" hidden>
+<div class="bar" style="text-align:left">Góp ý cho BOHO FACTORY</div>
+<p style="margin-top:18px">Cảm ơn bạn. Góp ý đã được ghi nhận.</p>
+<div>Mã tra cứu</div><div class="code" id="doneCode"></div>
+<p class="note">Lưu mã này để theo dõi hoặc bổ sung thông tin mà vẫn ẩn danh.</p>
+<button class="btn g" id="again" type="button">Gửi góp ý khác</button>
+<a class="btn w" href="#tiep-nhan" style="text-decoration:none">Xem ở màn hình tiếp nhận →</a>
+</div>
+</div>
+<div class="side">
+<h2>Người dùng thấy gì</h2>
+<p>Đây là màn hình người dùng thấy khi quét mã QR trên tem sản phẩm, biển công trình hoặc bấm đường dẫn gopy.boho.vn. Chỉ hai trường bắt buộc: loại góp ý và nội dung. Mặc định là ẩn danh.</p>
+<h3>Thử ngay</h3>
+<ol class="steps">
+<li>Chọn nhóm người gửi, loại góp ý, viết vài dòng và bấm <b>Gửi góp ý</b>.</li>
+<li>Nhận mã tra cứu, giống như người dùng thật.</li>
+<li>Mở tab <b>Tiếp nhận</b>: góp ý vừa gửi nằm đầu danh sách, kèm thông báo cho chị Trúc.</li>
+<li>Thử bỏ dấu “Gửi ẩn danh” và nhập tên: ở màn hình tiếp nhận, tên bị che với chị Trúc.</li>
+</ol>
+<p class="note">Bản demo chạy trong trình duyệt của người xem; dữ liệu là mẫu và mất khi tải lại trang, không gửi đi đâu. Tệp đính kèm chỉ hiển thị tên.</p>
+</div>
+</div>
+</div></section>
+
+<section class="view band" id="v-tiep-nhan"><div class="in">
+<h2>Màn hình tiếp nhận</h2>
+<div>Đang xem với vai trò:</div>
+<div class="role chips" id="roles"></div>
+<div id="roleNote" class="note" style="margin:-6px 0 14px"></div>
+<div class="tool">
+<div><label for="q">Tìm kiếm</label><input id="q" placeholder="Nội dung, mã phiếu…"></div>
+<div><label for="fc">Loại góp ý</label><select id="fc"></select></div>
+<div><label for="fs">Trạng thái</label><select id="fs"></select></div>
+</div>
+<div class="inbox"><div class="list" id="list" role="listbox" aria-label="Danh sách góp ý"></div><div class="detail" id="detail"></div></div>
+</div></section>
+
+<section class="view band" id="v-thong-ke"><div class="in">
+<h2>Thống kê góp ý</h2>
+<div class="kpi" id="skpi"></div>
+<div class="grid2">
+<div><h3>Theo loại góp ý</h3><div class="bars" id="b1"></div></div>
+<div><h3>Theo dự án / công trình</h3><div class="bars" id="b2"></div></div>
+<div><h3>Theo nhóm người gửi</h3><div class="bars" id="b3"></div></div>
+<div><h3>Theo nhóm sản phẩm</h3><div class="bars" id="b4"></div></div>
+</div>
+<p style="margin-top:20px"><button class="btn" id="exp" type="button">Sao chép dữ liệu (dán vào Excel)</button></p>
+<p class="note">Số liệu mẫu cho demo, cộng thêm các góp ý bạn gửi thử. Hệ thống thật xuất Excel/CSV và gửi báo cáo định kỳ qua email; dữ liệu xuất ra không có danh tính người gửi.</p>
+</div></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>{
+const WHO=["BCH công trình","Nhân sự BOHO","Khách hàng"];
+const CAT=["Chất lượng sản phẩm/dịch vụ","Thi công, lắp đặt","Lỗi khi sử dụng","Thiết kế, vật liệu, phụ kiện","Đề xuất cải tiến","Sản phẩm đối thủ","Ý kiến khác"];
+const PRJ=["(Không chọn)","Công trình A","Công trình B","Công trình C","Showroom"];
+const GRP=["(Không chọn)","Nhóm sản phẩm 1","Nhóm sản phẩm 2","Nhóm sản phẩm 3","Phụ kiện"];
+const ST=["Mới","Đang xử lý","Đã chuyển bộ phận","Đã đóng"];
+const ROLES=[["truc","Chị Trúc – Tiếp nhận"],["cd","Người được chỉ định"],["vuong","Anh Vương – IT"]];
+const NOTE={truc:"Thấy nội dung, phân loại, đổi trạng thái, ghi chú. Danh tính người gửi bị che.",cd:"Thấy thêm danh tính nếu người gửi tự cung cấp; mỗi lần xem được ghi nhật ký.",vuong:"Quản trị kỹ thuật: thấy danh sách phiếu và trạng thái, không đọc nội dung góp ý."};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const fmt=d=>pad(d.getDate())+"/"+pad(d.getMonth()+1)+" "+pad(d.getHours())+":"+pad(d.getMinutes());
+const hash=t=>{let h=0x811c9dc5;for(const c of t){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(16).padStart(8,"0")};
+const now=Date.now(),D=864e5;
+let seq=24811;
+const mk=(o,ago)=>{const t=new Date(now-ago);return Object.assign({id:"BH-"+(++seq),time:t,status:"Mới",notes:[],files:[],contact:"",log:[[t,"Hệ thống","Tiếp nhận qua "+(o.ch||"biểu mẫu web")]]},o,{hash:hash(o.msg)})};
+const T=[
+mk({who:0,cat:2,prj:1,grp:1,msg:"Bản lề cánh cửa tầng 5 bị xệ sau 2 tuần lắp, cánh chạm khung khi đóng.",files:["IMG_2031.jpg","video_canh.mp4"],status:"Đang xử lý"},2*D),
+mk({who:2,cat:0,prj:2,grp:2,msg:"Bề mặt sơn có vết loang ở 3 bộ, phát hiện khi nghiệm thu.",files:["anh1.jpg","anh2.jpg"],contact:"Nguyễn Văn A – 09xx xxx xxx",ch:"email homthu-bohofactory@boho.vn"},3*D),
+mk({who:1,cat:5,prj:0,grp:4,msg:"Đối thủ dùng gioăng EPDM 2 lớp, khách đánh giá kín nước tốt hơn. Đề nghị R&D xem xét.",status:"Đã chuyển bộ phận"},5*D),
+mk({who:1,cat:4,prj:0,grp:1,msg:"Đề xuất dán nhãn mã lô lên từng cấu kiện để truy vết khi có lỗi tại công trình."},6*D),
+mk({who:0,cat:1,prj:3,grp:3,msg:"Bản vẽ lắp đặt thiếu chi tiết neo vào tường gạch rỗng, đội thi công phải tự xử lý.",files:["banve.pdf"],status:"Đã đóng"},9*D),
+mk({who:2,cat:3,prj:4,grp:4,msg:"Tay nắm hơi nhỏ so với cánh lớn, người lớn tuổi khó thao tác."},11*D),
+mk({who:0,cat:2,prj:1,grp:2,msg:"Kính bị nứt góc sau khi siết vít, nghi do lỗ khoan sát mép.",files:["nut_kinh.jpg"],status:"Đang xử lý"},13*D),
+mk({who:1,cat:6,prj:0,grp:0,msg:"Nên có hướng dẫn bảo quản sản phẩm gửi kèm khi bàn giao cho khách."},16*D)];
+const $=id=>document.getElementById(id);
+let role="truc",sel=T[0].id,who=null;
+const opts=(el,a,all)=>el.innerHTML=(all?'<option value="">Tất cả</option>':"")+a.map((x,i)=>'<option value="'+i+'">'+esc(x)+'</option>').join("");
+opts($("cat"),CAT);opts($("prj"),PRJ);opts($("grp"),GRP);opts($("fc"),CAT,1);opts($("fs"),ST,1);
+$("who").innerHTML=WHO.map((w,i)=>'<button type="button" data-i="'+i+'" aria-pressed="false">'+esc(w)+'</button>').join("");
+$("who").onclick=e=>{const b=e.target.closest("button");if(!b)return;who=+b.dataset.i;for(const x of $("who").children)x.setAttribute("aria-pressed",x===b)};
+$("anon").onchange=()=>$("contactBox").hidden=$("anon").checked;
+const toast=t=>{const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove("on"),2600)};
+$("f").onsubmit=e=>{e.preventDefault();const msg=$("msg").value.trim();
+if(who===null||!msg){$("err").textContent="Vui lòng chọn “Bạn là” và nhập nội dung.";return}
+$("err").textContent="";
+const t=mk({who,cat:+$("cat").value,prj:+$("prj").value,grp:+$("grp").value,msg,files:[...$("file").files].map(f=>f.name),contact:$("anon").checked?"":$("contact").value.trim()},0);
+t.fresh=1;T.unshift(t);sel=t.id;
+$("doneCode").textContent=t.id;$("formWrap").hidden=true;$("doneWrap").hidden=false;
+renderAll();toast("Đã gửi email thông báo cho chị Trúc: góp ý mới "+t.id)};
+$("again").onclick=()=>{$("f").reset();who=null;for(const x of $("who").children)x.setAttribute("aria-pressed","false");$("contactBox").hidden=true;$("formWrap").hidden=false;$("doneWrap").hidden=true};
+$("roles").innerHTML=ROLES.map(r=>'<button type="button" data-r="'+r[0]+'" aria-pressed="'+(r[0]===role)+'">'+esc(r[1])+'</button>').join("");
+$("roles").onclick=e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;for(const x of $("roles").children)x.setAttribute("aria-pressed",x===b);renderInbox()};
+for(const id of["q","fc","fs"])$(id).oninput=renderInbox;
+function filtered(){const q=$("q").value.trim().toLowerCase(),c=$("fc").value,s=$("fs").value;
+return T.filter(t=>(c===""||t.cat==c)&&(s===""||t.status===ST[s])&&(!q||(t.id+" "+t.msg).toLowerCase().includes(q)))}
+function renderInbox(){$("roleNote").textContent=NOTE[role];const L=filtered();
+$("list").innerHTML=L.length?L.map(t=>'<button class="item" role="option" data-id="'+t.id+'" aria-selected="'+(t.id===sel)+'"><b>'+t.id+'</b> '+(t.status==="Mới"?'<span class="pill new">Mới</span>':'<span class="pill">'+esc(t.status)+'</span>')+'<small>'+fmt(t.time)+' · '+esc(CAT[t.cat])+' · '+esc(WHO[t.who])+'</small>'+(role==="vuong"?'<small>Nội dung: ẩn với quản trị kỹ thuật</small>':'<small>'+esc(t.msg.slice(0,70))+(t.msg.length>70?"…":"")+'</small>')+'</button>').join(""):'<div class="empty">Không có góp ý phù hợp bộ lọc.</div>';
+renderDetail()}
+$("list").onclick=e=>{const b=e.target.closest(".item");if(!b)return;sel=b.dataset.id;renderInbox()};
+function renderDetail(){const t=T.find(x=>x.id===sel);const el=$("detail");if(!t){el.innerHTML='<div class="empty">Chọn một góp ý.</div>';return}
+if(role==="vuong"){el.innerHTML='<h3>'+t.id+'</h3><p>Trạng thái: <b>'+esc(t.status)+'</b> · Tiếp nhận '+fmt(t.time)+'</p><div class="orig">Nội dung góp ý không hiển thị với vai trò quản trị kỹ thuật.</div><p class="lock">Dung lượng đính kèm: '+t.files.length+' tệp · Sao lưu gần nhất: hôm nay 02:00</p>';return}
+const id=t.contact?(role==="cd"?esc(t.contact):'<span class="mask">••••••••</span> <span class="note">(đã che)</span>'):'Ẩn danh';
+el.innerHTML='<h3>'+t.id+' · '+esc(CAT[t.cat])+'</h3>'+
+'<p class="note">'+fmt(t.time)+' · '+esc(WHO[t.who])+' · '+esc(PRJ[t.prj])+' · '+esc(GRP[t.grp])+'</p>'+
+'<p><b>Người gửi:</b> '+id+'</p>'+
+'<div class="orig">'+esc(t.msg)+'</div>'+
+(t.files.length?'<div class="att">'+t.files.map(f=>'<span>📎 '+esc(f)+'</span>').join("")+'</div>':'')+
+'<p class="lock">🔒 Nội dung gốc đã khoá, không sửa/xoá được · mã kiểm tra '+t.hash+'</p>'+
+'<div class="tool" style="margin-top:12px"><div><label for="st">Trạng thái</label><select id="st">'+ST.map(s=>'<option'+(s===t.status?' selected':'')+'>'+s+'</option>').join("")+'</select></div></div>'+
+'<label for="nt">Ghi chú nội bộ</label><textarea id="nt" style="min-height:60px" placeholder="Ví dụ: đã chuyển QA kiểm tra lô hàng…"></textarea>'+
+'<p><button class="btn" id="addn" type="button">Thêm ghi chú</button></p>'+
+(t.notes.length?'<h3>Ghi chú</h3>'+t.notes.map(n=>'<p class="orig" style="border-color:var(--red)">'+esc(n[2])+'<br><span class="note">'+esc(n[1])+' · '+fmt(n[0])+'</span></p>').join(""):'')+
+'<h3>Lịch sử xử lý</h3><ul class="log">'+t.log.map(l=>'<li>'+fmt(l[0])+' · '+esc(l[1])+': '+esc(l[2])+'</li>').join("")+'</ul>';
+const who2=ROLES.find(r=>r[0]===role)[1];
+if(role==="cd"&&t.contact&&!t.viewLogged){t.viewLogged=1;t.log.push([new Date(),who2,"Xem thông tin danh tính người gửi"]);renderDetail();return}
+$("st").onchange=e=>{t.log.push([new Date(),who2,"Đổi trạng thái: "+t.status+" → "+e.target.value]);t.status=e.target.value;renderAll()};
+$("addn").onclick=()=>{const v=$("nt").value.trim();if(!v)return;t.notes.push([new Date(),who2,v]);t.log.push([new Date(),who2,"Thêm ghi chú"]);renderAll()}}
+const bars=(el,labels,key)=>{const c=labels.map((l,i)=>[l,T.filter(t=>t[key]===i).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);const m=Math.max(1,...c.map(x=>x[1]));
+$(el).innerHTML=c.map(x=>'<div class="row"><span>'+esc(x[0])+'</span><div class="t"><i style="width:'+(x[1]/m*100)+'%"></i></div><b>'+x[1]+'</b></div>').join("")};
+function renderStats(){const open=T.filter(t=>t.status!=="Đã đóng").length,anon=T.filter(t=>!t.contact).length,wk=T.filter(t=>now-t.time<7*D).length;
+$("skpi").innerHTML=[[T.length,"tổng góp ý"],[wk,"trong 7 ngày qua"],[open,"đang mở"],[Math.round(anon/T.length*100)+"%","gửi ẩn danh"]].map(k=>'<div><b>'+k[0]+'</b><span>'+k[1]+'</span></div>').join("");
+bars("b1",CAT,"cat");bars("b2",PRJ,"prj");bars("b3",WHO,"who");bars("b4",GRP,"grp")}
+$("exp").onclick=async()=>{const rows=[["Mã","Thời gian","Nhóm người gửi","Loại","Dự án","Nhóm SP","Trạng thái","Nội dung"],...T.map(t=>[t.id,fmt(t.time),WHO[t.who],CAT[t.cat],PRJ[t.prj],GRP[t.grp],t.status,t.msg.replace(/\s+/g," ")])].map(r=>r.join("\t")).join("\n");
+try{await navigator.clipboard.writeText(rows);toast("Đã sao chép "+T.length+" dòng, không gồm danh tính")}catch(e){toast("Trình duyệt chặn sao chép")}};
+function renderAll(){renderInbox();renderStats()}
+const VIEWS=["phuong-an","gui-gop-y","tiep-nhan","thong-ke"];
+function route(){let h=location.hash.slice(1);if(!VIEWS.includes(h))h=VIEWS[0];
+for(const v of VIEWS)$("v-"+v).classList.toggle("on",v===h);
+for(const a of document.querySelectorAll(".tabs a"))a.toggleAttribute("aria-current",a.getAttribute("href")==="#"+h);
+if(h!==VIEWS[0])scrollTo(0,0)}
+addEventListener("hashchange",route);route();renderAll();
+}</script>
+</body></html>
