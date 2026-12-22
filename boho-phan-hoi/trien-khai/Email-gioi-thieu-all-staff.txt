@@ -19,7 +19,9 @@ Nhằm lắng nghe trực tiếp và khách quan ý kiến từ Ban Chỉ huy c�
 
 3. Đơn giản và bảo mật:
    • Không cần tài khoản, không cần đăng nhập; dùng được trên điện thoại và máy tính
-   • Có thể gửi ẨN DANH; đính kèm ảnh, video, tài liệu làm minh chứng
+   • Có thể gửi ẨN DANH; chụp ảnh trực tiếp hoặc đính kèm tài liệu (tối đa 5 tệp, mỗi tệp ≤ 20 MB: ảnh, PDF, Word, Excel)
+   • Ảnh được tự động nén và xoá thông tin vị trí (GPS) trước khi gửi
+   • Theo dõi tình trạng xử lý bằng mã tra cứu tại thẻ "Tra cứu" trên trang
    • Thông tin người gửi (nếu có) chỉ người được Ban Lãnh đạo chỉ định mới xem được
    • Nội dung góp ý được lưu nguyên trạng, không bị chỉnh sửa hay xoá
 
