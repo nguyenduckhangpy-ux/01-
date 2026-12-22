@@ -22,7 +22,7 @@ Nhằm lắng nghe trực tiếp và khách quan ý kiến từ Ban Chỉ huy c�
    • Có thể gửi ẨN DANH; chụp ảnh trực tiếp hoặc đính kèm tài liệu (tối đa 5 tệp, mỗi tệp ≤ 20 MB: ảnh, PDF, Word, Excel)
    • Ảnh được tự động nén và xoá thông tin vị trí (GPS) trước khi gửi
    • Theo dõi tình trạng xử lý bằng mã tra cứu tại thẻ "Tra cứu" trên trang
-   • Thông tin người gửi (nếu có) chỉ người được Ban Lãnh đạo chỉ định mới xem được
+   • Thông tin người gửi (nếu có) chỉ chị Trúc – người phụ trách tiếp nhận – mới xem được
    • Nội dung góp ý được lưu nguyên trạng, không bị chỉnh sửa hay xoá
 
 Lưu ý: nếu muốn ẩn danh hoàn toàn, Anh/Chị vui lòng gửi qua đường link hoặc mã QR (email sẽ hiện địa chỉ người gửi).
@@ -30,7 +30,8 @@ Lưu ý: nếu muốn ẩn danh hoàn toàn, Anh/Chị vui lòng gửi qua đư�
 Hướng dẫn sử dụng chi tiết: xem file PDF đính kèm.
 
 Đầu mối hỗ trợ:
-   • Tiếp nhận, giải đáp về góp ý: Chị Trúc – Bộ phận Hệ thống
+   • Tiếp nhận, giải đáp về góp ý: Chị Trần Thị Thanh Trúc – Hệ thống và hỗ trợ vận hành Team
+     ĐT: +84 708 834 1534 | Email: tructtt@boho.vn
    • Lỗi truy cập, kỹ thuật: Anh Vương – IT nhà máy BOHO
 
 Mỗi góp ý của Anh/Chị là một bước giúp sản phẩm BOHO tốt hơn. Rất mong nhận được sự tham gia tích cực của toàn thể CBNV.
